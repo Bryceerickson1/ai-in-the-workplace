@@ -31,6 +31,21 @@ a{color:inherit}.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}.wrap{max-width
 img{display:block;max-width:100%}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+#sltab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:60;writing-mode:vertical-rl;background:var(--blue);color:#fff;border:1px solid #F4A261;border-right:0;border-radius:12px 0 0 12px;padding:18px 10px;font:600 14px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:-6px 0 24px rgba(0,0,0,.3);transition:padding .2s,background .2s}
+#sltab:hover{padding-right:16px;background:#0B3A70}
+#sltab span{display:inline-block;width:8px;height:8px;border-radius:50%;background:#F4A261;margin-bottom:10px}
+#sldraw{position:fixed;top:0;right:0;height:100dvh;width:min(64vw,1040px);z-index:70;background:#0A1424;border-left:2px solid #F4A261;box-shadow:-20px 0 60px rgba(0,0,0,.5);transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+#sldraw.show{transform:none}
+#sldraw header{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #24365A;color:#E8EDF3;font:600 15px system-ui,sans-serif}
+#sldraw header b{flex:1}
+#sldraw header a,#sldraw header button{color:#E8EDF3;background:#13213A;border:1px solid #24365A;border-radius:8px;padding:7px 12px;font:500 13px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+#sldraw header button:hover,#sldraw header a:hover{border-color:#F4A261}
+#sldraw iframe{flex:1;width:100%;border:0;background:#0A1424}
+#slshade{position:fixed;inset:0;z-index:65;background:rgba(5,10,20,.45);opacity:0;pointer-events:none;transition:opacity .3s}
+#slshade.show{opacity:1;pointer-events:auto}
+@media (max-width:900px){#sldraw{width:100vw}#sltab{padding:14px 8px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){#sldraw,#slshade{transition:none}}
 </style>
 </head>
 <body>
@@ -44,7 +59,7 @@ nav a{flex:none;text-decoration:none;font-size:15px;font-weight:600;padding:8px 
 nav a.on{background:#F4A26133;color:#fff}
 </style>
 <div id="bar"></div>
-<nav aria-label="Sections"><div class="wrap"><b>AI in the Workplace</b><a href="#overview">Overview</a><a href="#security">Security</a><a href="#software">Software</a><a href="#hardware">Hardware</a><a href="#plan">The plan</a><a href="#sources">Sources</a><button class="qrb" id="qrnav">QR code</button></div></nav>
+<nav aria-label="Sections"><div class="wrap"><b>AI in the Workplace</b><a href="#overview">Overview</a><a href="#security">Security</a><a href="#software">Software</a><a href="#hardware">Hardware</a><a href="#plan">The plan</a><a href="#sources">Sources</a><button class="qrb" id="slnav">Slides</button><button class="qrb" id="qrnav">QR code</button></div></nav>
 
 <style>
 .hero{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:min(94vh,880px);color:#F7F8FA;overflow:hidden}
@@ -366,5 +381,13 @@ ta.addEventListener('input',()=>{try{localStorage.setItem('aiw-task',ta.value)}c
 const qb=document.getElementById('qrbig');const openQ=()=>{qb.classList.add('show');document.getElementById('qrclose').focus()};const closeQ=()=>qb.classList.remove('show');document.getElementById('qrsmall').onclick=openQ;document.getElementById('qrnav').onclick=openQ;document.getElementById('qrclose').onclick=closeQ;qb.addEventListener('click',e=>{if(e.target===qb)closeQ()});addEventListener('keydown',e=>{if(e.key==='Escape')closeQ()});
 }
 </script>
+<button id="sltab" aria-controls="sldraw" aria-expanded="false"><span></span>Slides</button>
+<div id="slshade"></div>
+<aside id="sldraw" aria-label="Slide deck" aria-hidden="true"><header><b>Slide deck</b><a href="deck/index.html" target="_blank" rel="noopener">Full screen</a><button id="slclose">Close</button></header><iframe id="slframe" title="AI in the Workplace slide deck" allow="fullscreen"></iframe></aside>
+<script>(()=>{const d=document.getElementById('sldraw'),s=document.getElementById('slshade'),t=document.getElementById('sltab'),f=document.getElementById('slframe');
+const open=()=>{if(!f.src)f.src='deck/index.html';d.classList.add('show');s.classList.add('show');d.setAttribute('aria-hidden','false');t.setAttribute('aria-expanded','true');t.style.visibility='hidden';setTimeout(()=>{try{f.focus()}catch(e){}},350)};
+const close=()=>{d.classList.remove('show');s.classList.remove('show');d.setAttribute('aria-hidden','true');t.setAttribute('aria-expanded','false');t.style.visibility='';t.focus()};
+t.onclick=open;document.getElementById('slnav').onclick=open;document.getElementById('slclose').onclick=close;s.onclick=close;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&d.classList.contains('show'))close()});})();</script>
 </body>
 </html>
